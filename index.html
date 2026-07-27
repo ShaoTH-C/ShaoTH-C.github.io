@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tianhao Shao</title>
+<meta name="description" content="Like to build something fun.">
+<meta property="og:title" content="Tianhao Shao">
+<meta property="og:description" content="Like to build something fun.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Tianhao Shao</h1>
+  <p>Like to build something fun.</p>
+  <p class="links">
+    <a href="https://github.com/ShaoTH-C">github.com/ShaoTH-C</a>
+    <span>·</span>
+    <a href="mailto:bobshao@seas.upenn.edu">bobshao@seas.upenn.edu</a>
+  </p>
+</header>
+
+<main>
+  <ul class="projects">
+
+    <li>
+      <div class="head">
+        <a href="https://github.com/ShaoTH-C/ClaudeReels">ClaudeReels</a>
+        <span class="lang">PowerShell</span>
+      </div>
+      <p>Opens a phone-shaped Chrome window while Claude Code is working and pauses the video the
+      moment it stops. Installs as a hook, backs up your settings first, uninstalls cleanly.</p>
+    </li>
+
+    <li>
+      <div class="head">
+        <a href="https://github.com/ShaoTH-C/NN-Ecosystem">NN-Ecosystem</a>
+        <span class="lang">Python</span>
+      </div>
+      <p>A 2D world where creatures with from-scratch NumPy brains evolve by natural selection.
+      Eight ray-cast sensors in, turn/speed/eat/attack out. No hand-designed fitness function —
+      running out of energy is the only thing that scores you.</p>
+    </li>
+
+    <li>
+      <div class="head">
+        <a href="https://github.com/ShaoTH-C/Combinator">Combinator</a>
+        <span class="lang">Python</span>
+      </div>
+      <p>Desktop tool that merges PDFs, Word docs and LaTeX into one file without re-rendering the
+      pages, and transcribes audio with faster-whisper. Written because doing both by hand every
+      week got old.</p>
+    </li>
+
+    <li>
+      <div class="head">
+        <a href="https://github.com/ShaoTH-C/SAE-Aero-Plane-Design">SAE-Aero-Plane-Design</a>
+      </div>
+      <p>Micro-class airframe for the 2025 SAE Aero rules. Freshman design team.</p>
+    </li>
+
+  </ul>
+</main>
+
+<script>
+const OWNER = 'ShaoTH-C'
+const SKIP = new Set(['ShaoTH-C.github.io', 'Personal-Website'])
+
+fetch(`https://api.github.com/users/${OWNER}/repos?per_page=100&sort=pushed`)
+  .then(r => r.ok ? r.json() : Promise.reject(r.status))
+  .then(repos => {
+    const shown = repos.filter(r => !r.fork && !r.archived && !SKIP.has(r.name))
+    if (!shown.length) return
+
+    document.querySelector('.projects').replaceChildren(...shown.map(r => {
+      const li = document.createElement('li')
+      const head = document.createElement('div')
+      head.className = 'head'
+
+      const a = document.createElement('a')
+      a.href = r.html_url
+      a.textContent = r.name
+      head.append(a)
+
+      if (r.language) {
+        const lang = document.createElement('span')
+        lang.className = 'lang'
+        lang.textContent = r.language
+        head.append(lang)
+      }
+      li.append(head)
+
+      if (r.description) {
+        const p = document.createElement('p')
+        p.textContent = r.description
+        li.append(p)
+      }
+      return li
+    }))
+  })
+  .catch(() => {})   // keep the list that's already in the HTML
+</script>
+
+</body>
+</html>
