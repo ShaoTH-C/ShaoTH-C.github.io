@@ -1,108 +1,165 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tianhao Shao</title>
-<meta name="description" content="Like to build something fun.">
-<meta property="og:title" content="Tianhao Shao">
-<meta property="og:description" content="Like to build something fun.">
-<meta property="og:type" content="website">
-<link rel="icon" href="favicon.svg">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tianhao Shao | Engineering projects</title>
+  <meta name="description" content="Aerodynamics, 3D printing and robotics projects by Tianhao Shao. Explore flight control, pose estimation and robot manipulation with code and experiments.">
+  <meta property="og:title" content="Tianhao Shao">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="Airflow, colour and control. Engineering projects with source code and experiments.">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="figures.js" defer></script>
 </head>
 <body>
-
-<header>
-  <h1>Tianhao Shao</h1>
-  <p>Student majoring in Mechanical Engineering & AI @ Penn. Love to build something fun;)</p>
-  <p class="links">
-    <a href="https://github.com/ShaoTH-C">github.com/ShaoTH-C</a>
-    <span>·</span>
-    <a href="mailto:bobshao@seas.upenn.edu">bobshao@seas.upenn.edu</a>
-  </p>
-</header>
-
-<main>
-  <ul class="projects">
-
-    <li>
-      <div class="head">
-        <a href="https://github.com/ShaoTH-C/ClaudeReels">ClaudeReels</a>
-        <span class="lang">PowerShell</span>
+  <div class="sheet" id="top">
+    <header>
+      <div>
+        <h1>Tianhao Shao</h1>
+        <p>Mechanical Engineering &amp; AI at Penn</p>
       </div>
-      <p>Opens a phone-shaped Chrome window while Claude Code is working and pauses the video the
-      moment it stops. Installs as a hook, backs up your settings first, uninstalls cleanly.</p>
-    </li>
-
-    <li>
-      <div class="head">
-        <a href="https://github.com/ShaoTH-C/NN-Ecosystem">NN-Ecosystem</a>
-        <span class="lang">Python</span>
+      <div class="contact">
+        <a href="https://github.com/ShaoTH-C">GitHub</a>
+        <a href="mailto:bobshao@seas.upenn.edu">bobshao@seas.upenn.edu</a>
       </div>
-      <p>A 2D world where creatures with from-scratch NumPy brains evolve by natural selection.
-      Eight ray-cast sensors in, turn/speed/eat/attack out. No hand-designed fitness function —
-      running out of energy is the only thing that scores you.</p>
-    </li>
-
-    <li>
-      <div class="head">
-        <a href="https://github.com/ShaoTH-C/Combinator">Combinator</a>
-        <span class="lang">Python</span>
-      </div>
-      <p>Desktop tool that merges PDFs, Word docs and LaTeX into one file without re-rendering the
-      pages, and transcribes audio with faster-whisper. Written because doing both by hand every
-      week got old.</p>
-    </li>
-
-    <li>
-      <div class="head">
-        <a href="https://github.com/ShaoTH-C/SAE-Aero-Plane-Design">SAE-Aero-Plane-Design</a>
-      </div>
-      <p>Micro-class airframe for the 2025 SAE Aero rules. Freshman design team.</p>
-    </li>
-
-  </ul>
-</main>
-
-<script>
-const OWNER = 'ShaoTH-C'
-const SKIP = new Set(['ShaoTH-C.github.io', 'Personal-Website'])
-
-fetch(`https://api.github.com/users/${OWNER}/repos?per_page=100&sort=pushed`)
-  .then(r => r.ok ? r.json() : Promise.reject(r.status))
-  .then(repos => {
-    const shown = repos.filter(r => !r.fork && !r.archived && !SKIP.has(r.name))
-    if (!shown.length) return
-
-    document.querySelector('.projects').replaceChildren(...shown.map(r => {
-      const li = document.createElement('li')
-      const head = document.createElement('div')
-      head.className = 'head'
-
-      const a = document.createElement('a')
-      a.href = r.html_url
-      a.textContent = r.name
-      head.append(a)
-
-      if (r.language) {
-        const lang = document.createElement('span')
-        lang.className = 'lang'
-        lang.textContent = r.language
-        head.append(lang)
-      }
-      li.append(head)
-
-      if (r.description) {
-        const p = document.createElement('p')
-        p.textContent = r.description
-        li.append(p)
-      }
-      return li
-    }))
-  })
-  .catch(() => {})   // keep the list that's already in the HTML
-</script>
-
+    </header>
+    <nav aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#robotics">Robotics</a>
+      <a href="#tools">Other work</a>
+    </nav>
+    <main>
+      <section id="projects" aria-label="Featured projects" class="grid main">
+        <article>
+          <a href="https://shaoth-c.github.io/downwash/" class="hero">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="img/downwash-dark.png">
+              <img src="img/downwash-light.png" alt="Downwash" width="838" height="524">
+            </picture>
+            <h3>Downwash<span aria-hidden="true">↗</span></h3>
+          </a>
+          <p>Compare airfoils, trace the wake of a wing and study how a small aircraft responds to control inputs.</p>
+          <div class="actions"><a href="https://shaoth-c.github.io/downwash/">Open app</a><a href="https://github.com/ShaoTH-C/downwash">Source</a></div>
+        </article>
+        <article>
+          <a href="https://chromastack3d.com/" class="hero">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="img/chromastack3d-dark.png">
+              <img src="img/chromastack3d-light.png" alt="ChromaStack3D" width="838" height="524">
+            </picture>
+            <h3>ChromaStack3D<span aria-hidden="true">↗</span></h3>
+          </a>
+          <p>Photograph one calibration card. Use the same four filaments to preview flat prints, backlit panels and sidewalls, then export a 3MF.</p>
+          <div class="actions"><a href="https://chromastack3d.com/">Open app</a><a href="https://github.com/ShaoTH-C/chromastack3d">Source</a></div>
+        </article>
+      </section>
+      <section id="robotics">
+        <h2>Robotics research</h2>
+        <div class="grid studies">
+        <article>
+          <div class="code"><span>01</span> Flight control</div>
+          <h3><a href="https://github.com/ShaoTH-C/gatecrash">Gatecrash</a></h3>
+          <p>Plan a racing line through eight gate crossings. The Split-S plan takes 6.181 s in simulation with 10% of the motor limit held in reserve.</p>
+          <a class="plot" href="fig/gatecrash.png" data-figure="Gatecrash · Split-S trajectory">
+            <img src="fig/gatecrash.png" loading="lazy" alt="Split-S trajectory">
+          </a>
+          <div class="actions"><a href="fig/gatecrash-method.png" data-figure="Gatecrash · Flight control loop">Flight control loop</a><a href="https://github.com/ShaoTH-C/gatecrash">Source</a></div>
+        </article>
+        <article>
+          <div class="code"><span>02</span> State estimation</div>
+          <h3><a href="https://github.com/ShaoTH-C/gatefusion">GateFusion</a></h3>
+          <p>In simulated flight at 13 m/s, correcting an 11 ms camera offset cut mean position RMSE from 15.65 to 2.06 cm. Row timing brought it to 1.07 cm.</p>
+          <a class="plot" href="fig/gatefusion.png" data-figure="GateFusion · Timing error">
+            <img src="fig/gatefusion.png" loading="lazy" alt="Timing error">
+          </a>
+          <div class="actions"><a href="fig/gatefusion-method.png" data-figure="GateFusion · Estimator">Estimator</a><a href="https://github.com/ShaoTH-C/gatefusion">Source</a></div>
+        </article>
+        <article>
+          <div class="code"><span>03</span> Navigation</div>
+          <h3><a href="https://github.com/ShaoTH-C/navfuse">NavFuse</a></h3>
+          <p>Across 12 NCLT drives, offline smoothing of wheel motion, yaw rate and GNSS gave 1.99 m median aligned error versus 3.02 m for a tuned EKF with backward smoothing.</p>
+          <a class="plot" href="fig/navfuse.png" data-figure="NavFuse · NCLT sessions">
+            <img src="fig/navfuse.png" loading="lazy" alt="NCLT sessions">
+          </a>
+          <div class="actions"><a href="fig/navfuse-method.png" data-figure="NavFuse · Trajectory smoother">Trajectory smoother</a><a href="https://github.com/ShaoTH-C/navfuse">Source</a></div>
+        </article>
+        <article>
+          <div class="code"><span>04</span> Reachability</div>
+          <h3><a href="https://github.com/ShaoTH-C/safeset">safeset</a></h3>
+          <p>When is it already too late to brake? Compute a safe region under bounded disturbances and use it to check each control command.</p>
+          <a class="plot" href="fig/safeset.png" data-figure="safeset · Braking envelope">
+            <img src="fig/safeset.png" loading="lazy" alt="Braking envelope">
+          </a>
+          <div class="actions"><a href="fig/safeset-method.png" data-figure="safeset · Control filter">Control filter</a><a href="https://github.com/ShaoTH-C/safeset">Source</a></div>
+        </article>
+        <article>
+          <div class="code"><span>05</span> Machine vision</div>
+          <h3><a href="https://github.com/ShaoTH-C/pose6d">pose6d</a></h3>
+          <p>Ten simulated views over 90° gave 1.63 mm median depth error at 750 mm range. With a fixed camera, the same default estimator gave 15.22 mm.</p>
+          <a class="plot" href="fig/pose6d.svg" data-figure="pose6d · Depth error">
+            <img src="fig/pose6d.svg" loading="lazy" alt="Depth error">
+          </a>
+          <div class="actions"><a href="fig/pose6d-method.svg" data-figure="pose6d · Camera geometry">Camera geometry</a><a href="https://github.com/ShaoTH-C/pose6d">Source</a></div>
+        </article>
+        <article>
+          <div class="code"><span>06</span> Grasp planning</div>
+          <h3><a href="https://github.com/ShaoTH-C/grasp6d">grasp6d</a></h3>
+          <p>A parallel gripper lifted a box at 11 of 12 angles from a raw depth cloud. A single-view distance field gave 12 of 12 in the same MuJoCo sweep.</p>
+          <a class="plot" href="fig/grasp6d.svg" data-figure="grasp6d · Grasp sweep">
+            <img src="fig/grasp6d.svg" loading="lazy" alt="Grasp sweep">
+          </a>
+          <div class="actions"><a href="fig/grasp6d-method.svg" data-figure="grasp6d · Gripper geometry">Gripper geometry</a><a href="https://github.com/ShaoTH-C/grasp6d">Source</a></div>
+        </article>
+        <article>
+          <div class="code"><span>07</span> Assembly</div>
+          <h3><a href="https://github.com/ShaoTH-C/handiwork">handiwork</a></h3>
+          <p>With up to 12.5 mm camera bias per axis, median insertion time after hover was 3.69 s for tactile search and 15.17 s for spiral search in five paired MuJoCo trials.</p>
+          <a class="plot" href="fig/handiwork.svg" data-figure="handiwork · Insertion tests">
+            <img src="fig/handiwork.svg" loading="lazy" alt="Insertion tests">
+          </a>
+          <div class="actions"><a href="fig/handiwork-method.svg" data-figure="handiwork · Peg contact">Peg contact</a><a href="https://github.com/ShaoTH-C/handiwork">Source</a></div>
+        </article>
+        <article>
+          <div class="code"><span>08</span> Control design</div>
+          <h3><a href="https://github.com/ShaoTH-C/control-skills">control-skills</a></h3>
+          <p>Ten control design skills. A digital PID kept peak sensitivity at or below 1.6 on three models. The slowest still overshot a unit step by 38%.</p>
+          <a class="plot" href="fig/control-skills.png" data-figure="control-skills · Controller response">
+            <img src="fig/control-skills.png" loading="lazy" alt="Controller response">
+          </a>
+          <div class="actions"><a href="fig/control-skills-method.png" data-figure="control-skills · Design workflow">Design workflow</a><a href="https://github.com/ShaoTH-C/control-skills">Source</a></div>
+        </article>
+        </div>
+      </section>
+      <section id="tools">
+        <h2>Other projects</h2>
+        <ul class="grid tools">
+        <li><a href="https://github.com/ShaoTH-C/preflight">preflight</a><a class="app" href="https://shaoth-c.github.io/preflight/">Open</a><p>Run a 2D wind tunnel and check aircraft flying qualities.</p></li>
+        <li><a href="https://github.com/ShaoTH-C/rigcal">rigcal</a><p>Calibrate a robot and camera, then choose the next view.</p></li>
+        <li><a href="https://github.com/ShaoTH-C/jumpbot">jumpbot</a><p>Balance a two-wheeled jumping robot with ESP32 firmware.</p></li>
+        <li><a href="https://github.com/ShaoTH-C/SAE-Aero-Plane-Design">SAE-Aero-Plane-Design</a><p>Micro-class airframe for the 2025 SAE Aero rules.</p></li>
+        <li><a href="https://github.com/ShaoTH-C/keyfall">keyfall</a><p>Turn falling piano notes in a video into MIDI and sheet music.</p></li>
+        <li><a href="https://github.com/ShaoTH-C/picruler">picruler</a><p>Measure lengths, angles and circles in a photograph.</p></li>
+        <li><a href="https://github.com/ShaoTH-C/image2keychain">image2keychain</a><p>Turn a picture into a two-colour keychain for 3D printing.</p></li>
+        <li><a href="https://github.com/ShaoTH-C/framecropper">framecropper</a><p>Crop a video or GIF and export numbered frames.</p></li>
+        <li><a href="https://github.com/ShaoTH-C/redstonegen">redstonegen</a><p>Build and simulate redstone circuits in Python.</p></li>
+        <li><a href="https://github.com/ShaoTH-C/NN-Ecosystem">NN-Ecosystem</a><p>Watch neural networks evolve in a 2D habitat.</p></li>
+        <li><a href="https://github.com/ShaoTH-C/osufarm">osufarm</a><p>Filter osu!standard maps by difficulty, mods and local songs.</p></li>
+        <li><a href="https://github.com/ShaoTH-C/Combinator">Combinator</a><p>Combine documents and transcribe audio.</p></li>
+        <li><a href="https://github.com/ShaoTH-C/daybook">daybook</a><p>Keep a private journal.</p></li>
+        <li><a href="https://github.com/ShaoTH-C/kanadrill">kanadrill</a><a class="app" href="https://shaoth-c.github.io/kanadrill/">Open</a><p>Practise reading and handwriting Japanese kana.</p></li>
+        <li><a href="https://github.com/ShaoTH-C/ClaudeReels">ClaudeReels</a><p>Pause a video when a coding task finishes.</p></li>
+        </ul>
+      </section>
+    </main>
+    <footer><span>© 2026 Tianhao Shao</span><a href="#top">Back to top ↑</a></footer>
+  </div>
+  <dialog aria-labelledby="figure-title">
+    <div class="bar">
+      <span id="figure-title"></span>
+      <form method="dialog"><button autofocus>Close</button></form>
+    </div>
+    <img alt="">
+  </dialog>
 </body>
 </html>
