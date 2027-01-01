@@ -87,6 +87,14 @@ article { display: flex; flex-direction: column; padding: 25px 26px 18px; }
 article p { margin: 10px 0 20px; max-width: 58ch; }
 .actions { margin-top: auto; border-top: 1px solid var(--hair); padding-top: 12px; }
 .actions, .app { color: var(--accent); font: 18px/1.25 var(--drawing); }
+.reversecad { grid-column: 1 / -1; }
+.reversecad h3 a { display: flex; justify-content: space-between; margin-top: 17px; font-size: 28px; }
+.reversecad h3 span { font: 24px Arial, sans-serif; }
+@media (min-width: 721px) {
+  .reversecad { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 53px; padding-bottom: 25px; }
+  .reversecad > div { align-self: center; }
+  .reversecad h3 a { margin-top: 0; font-size: 32px; }
+}
 .code { margin-bottom: 11px; font: 17px/1.2 var(--drawing); color: var(--muted); }
 .code span { margin-right: 9px; padding-right: 12px; border-right: 1px solid var(--line); }
 .plot {
